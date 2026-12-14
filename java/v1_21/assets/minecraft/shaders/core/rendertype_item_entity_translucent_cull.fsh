@@ -85,11 +85,20 @@ void parede() {
     float d = abs(fract(fase + 0.5) - 0.5);
     float aa = clamp(0.55 * largura, 0.006, 0.5 * FAIXA);
     float faixa = 1.0 - smoothstep(0.5 * FAIXA - aa, 0.5 * FAIXA + aa, d);
-    faixa = mix(faixa, FAIXA, smoothstep(0.16, 0.48, largura));
+
+    // Todo pixel que sobra grava a profundidade da parede, e a água (desenhada depois) não passa
+    // atrás dele. Por isso o vão entre as faixas é vazio, como na borda vanilla. Longe, onde a
+    // faixa fica menor que um pixel, a média vem de um pontilhado 4x4 e não de alfa em todo pixel.
+    float longe = smoothstep(0.16, 0.48, largura);
+    ivec2 px = ivec2(gl_FragCoord.xy) & 3;
+    ivec2 bloco = px >> 1;
+    int bayer = (((px.x ^ px.y) & 1) * 2 + (px.y & 1)) * 4 + ((bloco.x ^ bloco.y) * 2 + bloco.y);
+    float limiar = mix(0.02, (float(bayer) + 0.5) / 16.0, longe);
+    if (mix(faixa, FAIXA, longe) <= limiar) discard;
 
     float fade = 1.0 - smoothstep(0.49 * limite2, limite2, dist2);
     fade *= 1.0 - smoothstep(TOPO - 12.0, TOPO, y);
-    float alfa = mix(0.045, 0.62, faixa) * fade * ptAlfa;
+    float alfa = 0.62 * mix(faixa, 1.0, longe) * fade * ptAlfa;
     if (alfa < 0.005) discard;
 
     gl_FragDepth = clamp(t / (ptClip.x + t * ptClip.y), 0.0, 1.0);
