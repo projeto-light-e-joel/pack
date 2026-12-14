@@ -67,15 +67,15 @@ vec3 ptHud(vec3 pos, inout vec4 cor) {
         // Cabeça e segunda camada da skin usam os mesmos quatro cantos.
         p = vec2(x < 6.0 ? 4.0 : 20.0, y < 5.0 ? 4.0 : 20.0);
         if (cinza) tinta = vec3(0.58);
-    } else if ((y == 3.0 || y == 4.0 || y == 11.0) && x >= 67.0) {
+    } else if ((y == 3.0 || y == 11.0) && x >= 67.0) {
         if (x < 85.0) {
-            p = vec2(x < 72.0 ? 79.0 : 92.0, y < 7.0 ? 2.0 : 15.0);
-            if (cinza) tinta = vec3(0.62, 0.80, 1.35);
+            p = vec2(x < 72.0 ? 77.0 : 93.0, y < 7.0 ? 0.0 : 16.0);
+            if (cinza) tinta = vec3(0.62);
         } else if (x < 105.0) {
-            p = vec2(x < 94.0 ? 108.0 : 119.0, y < 7.0 ? 3.0 : 14.0);
+            p = vec2(x < 94.0 ? 107.0 : 120.0, y < 7.0 ? 2.0 : 15.0);
         } else {
             // O coração dourado pode vir depois de uma vida de três dígitos.
-            p = vec2(135.0 + x - 112.0 + (x >= 118.0 ? 4.0 : 0.0), y < 7.0 ? 3.0 : 14.0);
+            p = vec2(134.0 + x - 112.0 + (x >= 119.0 ? 5.0 : 0.0), y < 7.0 ? 2.0 : 15.0);
         }
     } else {
         p = vec2(x, y + 4.0);
@@ -84,6 +84,7 @@ vec3 ptHud(vec3 pos, inout vec4 cor) {
             if (cinza) tinta = vec3(0.84);
         } else if (x < 95.0) {
             p.x += 17.0;
+            // A contagem fica amarela mesmo em zero, como na referência.
             tinta = vec3(1.0, 0.92, 0.12);
         } else {
             p.x += extra ? 28.0 : 23.0;
