@@ -6,7 +6,7 @@
 #moj_import <minecraft:projection.glsl>
 
 // Igual ao vanilla, exceto pelo quadrado marcador da borda do Planeta Terra (textura planetaterra:item/borda, cor
-// #EB0BDA; planetaterra:item/borda_verde, #0BEBDA, quando a borda está abrindo). O plugin põe o quadrado
+// #EB0BDA; planetaterra:item/borda_verde, #0BEBDA, quando a borda está abrindo; planetaterra:item/borda_azul, #0B0BDA, parada). O plugin põe o quadrado
 // com centro no centro da borda e lado = diâmetro; aqui ele vira um quadro na tela inteira e o .fsh
 // desenha a parede redonda por cima.
 
@@ -52,7 +52,8 @@ void main() {
     vec4 marca = textureLod(Sampler0, UV0, 0.0);
     float nivel = marca.b * 255.0 - 203.0;
     bool azul = nivel > -0.5 && nivel < 15.5;
-    int tipo = !azul ? 0 : ptCor(marca, vec2(235.0, 11.0)) ? 1 : ptCor(marca, vec2(11.0, 235.0)) ? 2 : 0;
+    int tipo = !azul ? 0 : ptCor(marca, vec2(235.0, 11.0)) ? 1 : ptCor(marca, vec2(11.0, 235.0)) ? 2
+        : ptCor(marca, vec2(11.0, 11.0)) ? 3 : 0;
     if (tipo != 0) {
         ptAlfa = (floor(nivel + 0.5) + 1.0) / 16.0;
         // O peso de cada canto interpola junto com suas coordenadas. Assim o

@@ -93,7 +93,8 @@ void parede() {
     if (alfa < 0.005) discard;
 
     gl_FragDepth = clamp(t / (ptClip.x + t * ptClip.y), 0.0, 1.0);
-    vec3 cor = ptBorda == 2 ? vec3(0.33, 1.0, 0.53) : vec3(1.0, 0.27, 0.29);
+    // 1 vermelha (diminuindo ou movendo), 2 verde (aumentando), 3 azul como a borda vanilla (parada)
+    vec3 cor = ptBorda == 2 ? vec3(0.33, 1.0, 0.53) : ptBorda == 3 ? vec3(0.13, 0.63, 1.0) : vec3(1.0, 0.27, 0.29);
     fragColor = vec4(cor, alfa);
 }
 

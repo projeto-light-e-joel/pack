@@ -4,7 +4,7 @@ Resource packs da parede da borda de evento (plugin EventoBorda).
 
 ## Java
 
-O arquivo `4d42ac9649b40aeb.zip` usa faixas diagonais translúcidas. A parede fica vermelha ao fechar e verde ao abrir. O shader reconhece os marcadores `planetaterra:borda` (#EB0BDA) e `planetaterra:borda_verde` (#0BEBDA) e desenha a parede circular.
+O arquivo `4d42ac9649b40aeb.zip` usa faixas diagonais translúcidas. A parede fica azul parada, vermelha diminuindo ou movendo e verde aumentando. O shader reconhece os marcadores `planetaterra:borda` (#EB0BDA), `planetaterra:borda_verde` (#0BEBDA) e `planetaterra:borda_azul` (#0B0BDA) e desenha a parede circular.
 
 O `pack.mcmeta` seleciona os shaders por versão. Mantenha os mesmos ajustes visuais nas duas pastas e use apenas `min_format` e `max_format` nas entradas de overlay.
 

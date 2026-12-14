@@ -55,7 +55,8 @@ void main() {
     vec4 marca = textureLod(Sampler0, UV0, 0.0);
     float nivel = marca.b * 255.0 - 203.0;
     bool azul = nivel > -0.5 && nivel < 15.5;
-    int tipo = !azul ? 0 : ptCor(marca, vec2(235.0, 11.0)) ? 1 : ptCor(marca, vec2(11.0, 235.0)) ? 2 : 0;
+    int tipo = !azul ? 0 : ptCor(marca, vec2(235.0, 11.0)) ? 1 : ptCor(marca, vec2(11.0, 235.0)) ? 2
+        : ptCor(marca, vec2(11.0, 11.0)) ? 3 : 0;
     if (tipo != 0) {
         ptAlfa = (floor(nivel + 0.5) + 1.0) / 16.0;
         // O peso de cada canto interpola junto com suas coordenadas. Assim o
