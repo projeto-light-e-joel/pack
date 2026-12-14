@@ -1,0 +1,142 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/hud/painel.png",
+      "ascent": 8,
+      "height": 18,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/hud/barra_fundo.png",
+      "ascent": -4,
+      "height": 2,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/hud/barra_1.png",
+      "ascent": -4,
+      "height": 2,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/hud/barra_2.png",
+      "ascent": -4,
+      "height": 2,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/hud/barra_4.png",
+      "ascent": -4,
+      "height": 2,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/hud/barra_8.png",
+      "ascent": -4,
+      "height": 2,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/hud/barra_16.png",
+      "ascent": -4,
+      "height": 2,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/hud/barra_32.png",
+      "ascent": -4,
+      "height": 2,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/hud/barra_64.png",
+      "ascent": -4,
+      "height": 2,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:item/totem_of_undying.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/sprites/hud/heart/full.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/sprites/hud/heart/absorbing_full.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/sprites/hud/heart/container.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        "": 1,
+        "": -1,
+        "": 2,
+        "": -2,
+        "": 4,
+        "": -4,
+        "": 8,
+        "": -8,
+        "": 16,
+        "": -16,
+        "": 32,
+        "": -32,
+        "": 64,
+        "": -64,
+        "": 128,
+        "": -128
+      }
+    }
+  ]
+}
