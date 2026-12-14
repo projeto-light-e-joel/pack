@@ -118,6 +118,15 @@
       ]
     },
     {
+      "type": "bitmap",
+      "file": "planetaterra:font/hud/voz.png",
+      "ascent": 6,
+      "height": 13,
+      "chars": [
+        ""
+      ]
+    },
+    {
       "type": "space",
       "advances": {
         "": 1,
