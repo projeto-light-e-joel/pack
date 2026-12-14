@@ -1,4 +1,4 @@
-"""Monta PlanetaTerra-Borda.zip (Java) e PlanetaTerra-Borda.mcpack (Bedrock) a partir de java/ e bedrock/.
+"""Monta 4d42ac9649b40aeb.zip (Java) e PlanetaTerra-Borda.mcpack (Bedrock) a partir de java/ e bedrock/.
 
 Ordem e data fixas: o mesmo conteúdo dá sempre o mesmo zip (e o mesmo sha1).
 uso: python3 montar.py [pasta de saída]  (padrão: a raiz do repo)
@@ -24,6 +24,6 @@ def montar(origem: pathlib.Path, destino: pathlib.Path) -> str:
     return hashlib.sha1(destino.read_bytes()).hexdigest()
 
 
-for pasta, nome in (('java', 'PlanetaTerra-Borda.zip'), ('bedrock', 'PlanetaTerra-Borda.mcpack')):
+for pasta, nome in (('java', '4d42ac9649b40aeb.zip'), ('bedrock', 'PlanetaTerra-Borda.mcpack')):
     sha1 = montar(AQUI / pasta, SAIDA / nome)
     print(f'{nome} {sha1}')

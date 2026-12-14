@@ -29,8 +29,11 @@ out vec2 texCoord2;
 
 flat out int ptBorda;
 flat out float ptAlfa;
-noperspective out vec2 ptPos;
-noperspective out vec2 ptCanto;
+noperspective out vec3 ptCantos[4];
+noperspective out vec3 ptInicio;
+noperspective out vec3 ptDirecao;
+flat out vec2 ptClip;
+flat out vec2 ptFrente;
 
 bool ptCor(vec4 c, vec2 alvo) {
     return c.a > 0.99 && all(lessThan(abs(c.rg - alvo / 255.0), vec2(1.5 / 255.0)));
@@ -39,8 +42,11 @@ bool ptCor(vec4 c, vec2 alvo) {
 void main() {
     ptBorda = 0;
     ptAlfa = 1.0;
-    ptPos = vec2(0.0);
-    ptCanto = vec2(0.0);
+    ptCantos[0] = ptCantos[1] = ptCantos[2] = ptCantos[3] = vec3(0.0);
+    ptInicio = vec3(0.0);
+    ptDirecao = vec3(0.0);
+    ptClip = vec2(0.0);
+    ptFrente = vec2(0.0);
 
     // Vermelho #EB0B__ e verde #0BEB__; o azul (203 a 218) é a opacidade em 16 níveis.
     vec4 marca = textureLod(Sampler0, UV0, 0.0);
@@ -49,14 +55,23 @@ void main() {
     int tipo = !azul ? 0 : ptCor(marca, vec2(235.0, 11.0)) ? 1 : ptCor(marca, vec2(11.0, 235.0)) ? 2 : 0;
     if (tipo != 0) {
         ptAlfa = (floor(nivel + 0.5) + 1.0) / 16.0;
-        // Os 4 vértices do quadrado vêm em ordem cíclica; cada um vira um canto da tela. ptPos (canto
-        // real, relativo à câmera) e ptCanto (±1) variam juntos de forma afim, e o .fsh tira o centro
-        // e o raio dessa relação.
+        // O peso de cada canto interpola junto com suas coordenadas. Assim o
+        // fragmento recupera os extremos da diagonal comum aos dois triângulos.
         int i = gl_VertexID & 3;
         vec2 canto = i == 0 ? vec2(-1.0, -1.0) : i == 1 ? vec2(1.0, -1.0) : i == 2 ? vec2(1.0, 1.0) : vec2(-1.0, 1.0);
         ptBorda = tipo;
-        ptPos = Position.xz;
-        ptCanto = canto;
+        ptCantos[i] = vec3(Position.xz, 1.0);
+        // Desprojeta só os quatro cantos. A diferença homogênea entre os
+        // planos fornece um raio válido mesmo com o plano distante no infinito.
+        mat4 inv = inverse(ProjMat * ModelViewMat);
+        vec4 perto = inv * vec4(canto, -1.0, 1.0);
+        vec4 longe = inv * vec4(canto, 1.0, 1.0);
+        ptInicio = perto.xyz / perto.w;
+        ptDirecao = longe.xyz - longe.w * ptInicio;
+        // Para hit = início + t * direção, w de recorte = ptClip.x + t * ptClip.y.
+        ptClip = vec2(1.0 / perto.w, 1.0 - longe.w / perto.w);
+        vec2 frente = (inverse(ModelViewMat) * vec4(0.0, 0.0, -1.0, 0.0)).xz;
+        ptFrente = dot(frente, frente) > 1.0e-6 ? normalize(frente) : vec2(1.0, 0.0);
         gl_Position = vec4(canto, 0.0, 1.0);
         sphericalVertexDistance = 0.0;
         cylindricalVertexDistance = 0.0;

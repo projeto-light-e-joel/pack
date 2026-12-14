@@ -2,9 +2,21 @@
 
 Resource packs da parede da borda de evento (plugin EventoBorda).
 
-- `PlanetaTerra-Borda.zip`: Java. Itens `planetaterra:borda` e `planetaterra:borda_verde`; o shader de item troca o quadrado marcador (#EB0BDA / #0BEBDA) pela parede redonda. Cada versão só enxerga o seu shader, por overlay no `pack.mcmeta`: `java/v1_21/` (format 75, 1.21.11: `rendertype_item_entity_translucent_cull`) e `java/v26/` (format 76+, 26.x: `item.vsh`/`item.fsh`). Shader da outra versão no pack quebra o reload do cliente, que aí desliga todos os packs.
-- `PlanetaTerra-Borda.mcpack`: Bedrock (Geyser). Troca a partícula `sonic_explosion` pelo pedaço da borda.
+## Java
 
-Os zips são montados de `java/` e `bedrock/` com `python3 montar.py` (ordem e data fixas, mesmo conteúdo = mesmo sha1).
+O arquivo `4d42ac9649b40aeb.zip` usa faixas diagonais translúcidas. A parede fica vermelha ao fechar e verde ao abrir. O shader reconhece os marcadores `planetaterra:borda` (#EB0BDA) e `planetaterra:borda_verde` (#0BEBDA) e desenha a parede circular.
+
+O `pack.mcmeta` seleciona os shaders por versão. Mantenha os mesmos ajustes visuais nas duas pastas e use apenas `min_format` e `max_format` nas entradas de overlay.
+
+- Minecraft 1.21.11 (formato 75) usa `java/v1_21/` com `rendertype_item_entity_translucent_cull`.
+- Minecraft 26.x (formato 76 em diante) usa `java/v26/` com `item.vsh` e `item.fsh`.
+
+## Bedrock
+
+O arquivo `PlanetaTerra-Borda.mcpack` para Geyser substitui a partícula `sonic_explosion` pelo trecho da borda.
+
+## Montagem
+
+Execute `python3 -I montar.py` para gerar os dois arquivos. A ordem e a data das entradas são fixas para manter o SHA-1 quando o conteúdo é o mesmo.
 
 Baseado no EBBorda-Pack da BawMC.
