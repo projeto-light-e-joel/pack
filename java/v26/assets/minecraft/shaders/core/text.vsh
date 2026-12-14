@@ -49,7 +49,10 @@ vec3 ptHud(vec3 pos, vec4 cor) {
     float k = floor((pos.y - 2.0) / 19.0);
     float inicio = floor(largura * 0.5) - floor(float(n) * PT_HUD_W * 0.5);
     pos.x += 2.0 - inicio - float(i) * PT_HUD_W;
-    pos.y += float(i) * PT_HUD_LINHA - 19.0 * k;
+    // O contador de FPS ocupa a primeira linha. Se o painel alcançar o centro,
+    // reserve também espaço para a promoção e as duas barras de desempenho.
+    float margem = largura < 480.0 ? 3.0 * PT_HUD_LINHA : 12.0;
+    pos.y += margem + (float(i) - k) * PT_HUD_LINHA;
     return pos;
 }
 
