@@ -16,43 +16,85 @@ out float cylindricalVertexDistance;
 out vec4 vertexColor;
 out vec2 texCoord0;
 
-// Planeta Terra - HUD do squad: o título da bossbar do squad leva cores cujo nibble baixo marca o HUD
-// (vermelho & 15 == 9), o membro (verde & 15) e o total de membros - 1 (azul & 15). Cada membro ocupa
-// 140 px no título, que o jogo centraliza; aqui cada membro vira uma linha no canto superior esquerdo.
-const float PT_HUD_W = 140.0;
-const float PT_HUD_LINHA = 19.0;
-
-vec3 ptHud(vec3 pos, vec4 cor) {
-    if (ProjMat[3][3] != 1.0 || cor.a < 0.01) {
-        return pos;
-    }
+// Cada membro ocupa 140 px no título original de uma bossbar (passo de 19 px).
+// A fonte planetaterra:hud reserva alturas distintas para ícones e barras.
+// Os vértices são reposicionados em pixels da GUI, sem mudar o avanço do título.
+vec3 ptHud(vec3 pos, inout vec4 cor) {
+    if (ProjMat[3][3] != 1.0 || cor.a < 0.01) return pos;
     ivec3 c = ivec3(round(cor.rgb * 255.0));
-    if ((c.r & 15) != 9) {
-        return pos;
-    }
-    float largura = 2.0 / ProjMat[0][0];
-    float altura = 2.0 / abs(ProjMat[1][1]);
+    if ((c.r & 15) != 9) return pos;
     int i = c.g & 15;
     int n = (c.b & 15) + 1;
-    if (i >= n || pos.y > altura / 3.0 + 24.0) {
-        return pos;
+    if (n < 2 || i >= n) return pos;
+
+    // Somente as cores de SquadHud.cor, sem deslocar textos comuns da GUI.
+    ivec3 tom = c >> 4;
+    bool branco = all(equal(tom, ivec3(15)));
+    bool cinza = all(equal(tom, ivec3(9)));
+    bool quantidade = all(equal(tom, ivec3(15, 13, 4)));
+    bool extra = all(equal(tom, ivec3(15, 12, 2)));
+    bool verde = all(equal(tom, ivec3(5, 13, 5)));
+    bool laranja = all(equal(tom, ivec3(15, 9, 2)));
+    bool vermelho = all(equal(tom, ivec3(14, 3, 3)));
+    if (!(branco || cinza || quantidade || extra || verde || laranja || vermelho)) return pos;
+
+    float largura = 2.0 / ProjMat[0][0];
+    float altura = 2.0 / abs(ProjMat[1][1]);
+    if (pos.y < 1.5 || pos.y > altura / 3.0 + 24.0) return pos;
+    float inicio = floor(largura * 0.5) - float(n) * 70.0;
+    float x = pos.x - inicio - float(i) * 140.0;
+    if (x < -1.5 || x > 143.0) return pos;
+    float y = mod(round(pos.y) - 2.0, 19.0);
+    vec2 p;
+    vec3 tinta = vec3(1.0);
+    if ((y == 0.0 || y == 18.0) && (x < 1.5 || x > 138.5)) {
+        p = vec2(x < 70.0 ? 0.0 : 168.0, y == 0.0 ? 0.0 : 24.0);
+    } else if (y == 12.0 || y == 14.0) {
+        // A barra passa sob o nome e os itens. Todos os pedaços usam a mesma escala.
+        p = vec2(25.0 + (x - 12.0) * (138.0 / 124.0), y == 12.0 ? 17.0 : 20.0);
+        if (verde) tinta = vec3(0.21, 1.0, 0.06);
+        if (laranja) tinta = vec3(1.0, 0.60, 0.04);
+        if (vermelho) tinta = vec3(1.0, 0.16, 0.08);
+    } else if (x < 11.5) {
+        // Cabeça e segunda camada da skin usam os mesmos quatro cantos.
+        p = vec2(x < 6.0 ? 4.0 : 20.0, y < 5.0 ? 4.0 : 20.0);
+        if (cinza) tinta = vec3(0.58);
+    } else if ((y == 3.0 || y == 4.0 || y == 11.0) && x >= 67.0) {
+        if (x < 85.0) {
+            p = vec2(x < 72.0 ? 79.0 : 92.0, y < 7.0 ? 2.0 : 15.0);
+            if (cinza) tinta = vec3(0.62, 0.80, 1.35);
+        } else if (x < 105.0) {
+            p = vec2(x < 94.0 ? 108.0 : 119.0, y < 7.0 ? 3.0 : 14.0);
+        } else {
+            // O coração dourado pode vir depois de uma vida de três dígitos.
+            p = vec2(135.0 + x - 112.0 + (x >= 118.0 ? 4.0 : 0.0), y < 7.0 ? 3.0 : 14.0);
+        }
+    } else {
+        p = vec2(x, y + 4.0);
+        if (x < 74.0) {
+            p.x += 12.0;
+            if (cinza) tinta = vec3(0.84);
+        } else if (x < 95.0) {
+            p.x += 17.0;
+            tinta = vec3(1.0, 0.92, 0.12);
+        } else {
+            p.x += extra ? 28.0 : 23.0;
+            if (cinza) tinta = vec3(0.86);
+        }
     }
-    // título da bossbar k na altura 3 + 19k; o painel vai de 1 px acima a 17 px abaixo dele
-    float k = floor((pos.y - 2.0) / 19.0);
-    float inicio = floor(largura * 0.5) - floor(float(n) * PT_HUD_W * 0.5);
-    pos.x += 2.0 - inicio - float(i) * PT_HUD_W;
-    // O contador de FPS ocupa a primeira linha. Se o painel alcançar o centro,
-    // reserve também espaço para a promoção e as duas barras de desempenho.
-    float margem = largura < 480.0 ? 3.0 * PT_HUD_LINHA : 12.0;
-    pos.y += margem + (float(i) - k) * PT_HUD_LINHA;
-    return pos;
+
+    // Reserva para o FPS e, em telas estreitas, para as três bossbars centrais.
+    float margem = largura < 536.0 ? 59.0 : 14.0;
+    cor.rgb = tinta;
+    return vec3(vec2(4.0, margem + 25.0 * float(i)) + p, pos.z);
 }
 
 void main() {
-    gl_Position = ProjMat * ModelViewMat * vec4(ptHud(Position, Color), 1.0);
+    vec4 tint = Color;
+    gl_Position = ProjMat * ModelViewMat * vec4(ptHud(Position, tint), 1.0);
 
     sphericalVertexDistance = fog_spherical_distance(Position);
     cylindricalVertexDistance = fog_cylindrical_distance(Position);
-    vertexColor = Color * texelFetch(Sampler2, UV2 / 16, 0);
+    vertexColor = tint * texelFetch(Sampler2, UV2 / 16, 0);
     texCoord0 = UV0;
 }

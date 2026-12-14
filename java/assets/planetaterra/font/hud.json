@@ -83,8 +83,8 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:item/totem_of_undying.png",
-      "ascent": 7,
+      "file": "planetaterra:font/hud/amuleto.png",
+      "ascent": 5,
       "height": 8,
       "chars": [
         ""
@@ -92,26 +92,26 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:gui/sprites/hud/heart/full.png",
-      "ascent": 7,
-      "height": 8,
+      "file": "planetaterra:font/hud/vida.png",
+      "ascent": 4,
+      "height": 7,
       "chars": [
         ""
       ]
     },
     {
       "type": "bitmap",
-      "file": "minecraft:gui/sprites/hud/heart/absorbing_full.png",
-      "ascent": 7,
-      "height": 8,
+      "file": "planetaterra:font/hud/escudo.png",
+      "ascent": 4,
+      "height": 7,
       "chars": [
         ""
       ]
     },
     {
       "type": "bitmap",
-      "file": "minecraft:gui/sprites/hud/heart/container.png",
-      "ascent": 7,
+      "file": "planetaterra:font/hud/morto.png",
+      "ascent": 5,
       "height": 8,
       "chars": [
         ""
