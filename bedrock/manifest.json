@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Planeta Terra - borda",
+    "description": "Planeta Terra - borda",
+    "uuid": "f94e1e16-b56d-495c-9295-8dd3e59ff390",
+    "version": [
+      1,
+      4,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      20,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "d7ef4c93-7bd7-453e-9d03-86bc74a39ccb",
+      "version": [
+        1,
+        4,
+        0
+      ]
+    }
+  ]
+}
