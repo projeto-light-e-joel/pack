@@ -3,5 +3,21 @@
     "description": "Planeta Terra - borda",
     "min_format": 75,
     "max_format": 88
+  },
+  "overlays": {
+    "entries": [
+      {
+        "directory": "v1_21",
+        "min_format": 75,
+        "max_format": 75,
+        "formats": { "min_inclusive": 75, "max_inclusive": 75 }
+      },
+      {
+        "directory": "v26",
+        "min_format": 76,
+        "max_format": 32767,
+        "formats": { "min_inclusive": 76, "max_inclusive": 32767 }
+      }
+    ]
   }
 }
