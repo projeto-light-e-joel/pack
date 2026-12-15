@@ -6,10 +6,28 @@ Resource packs da parede da borda de evento (plugin EventoBorda).
 
 O arquivo `4d42ac9649b40aeb.zip` usa faixas diagonais translúcidas. A parede fica azul parada, vermelha diminuindo ou movendo e verde aumentando. O shader reconhece os marcadores `planetaterra:borda` (#EB0BDA), `planetaterra:borda_verde` (#0BEBDA) e `planetaterra:borda_azul` (#0B0BDA) e desenha a parede circular.
 
-O `pack.mcmeta` seleciona os shaders por versão. Mantenha os mesmos ajustes visuais nas duas pastas e use apenas `min_format` e `max_format` nas entradas de overlay.
+O `pack.mcmeta` mantém `pack_format`, `supported_formats` e `formats` para os clientes antigos e `min_format` e `max_format` para os novos. Conforme as [regras de formato da 1.21.9](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-9), todos os overlays precisam dos dois modos de declarar o intervalo enquanto houver suporte a formatos anteriores ao 65. O limite superior inteiro 97 inclui a revisão 97.1.
 
-- Minecraft 1.21.11 (formato 75) usa `java/v1_21/` com `rendertype_item_entity_translucent_cull`.
-- Minecraft 26.x (formato 76 em diante) usa `java/v26/` com `item.vsh` e `item.fsh`.
+| Clientes Java | Formatos das versões testadas em compilação | Overlays |
+| --- | --- | --- |
+| 1.21 a 1.21.3 | 34, 42 | `legado` e `papel_legado` |
+| 1.21.4 e 1.21.5 | 46, 55 | `legado` |
+| 1.21.6 a 1.21.8 | 63, 64 | `v1_21_6` |
+| 1.21.9 e 1.21.10 | 69 | `v1_21` e `v69` |
+| 1.21.11 | 75 | `v1_21` |
+| 26.1 a 26.1.2 | 84 | `v26_1` |
+| 26.2 | 88 | `v26` |
+| 26.3 | 97.1 | `v26_3` |
+
+Os arquivos compartilhados em `java/assets/minecraft/shaders/include/` calculam a projeção, as faixas e a posição do HUD. Até a 1.21.10, a altura das faixas é relativa à câmera. Em clientes sem o uniforme `GameTime`, as faixas ficam paradas. Na 26.1 o HUD usa `rendertype_text.vsh`. Na 26.2 e na 26.3 usa `text.vsh`. A 26.3 tem uma interface própria de shaders e usa a profundidade da parede nas etapas de transparência.
+
+Para clientes que perdem o modelo do item na tradução de protocolo, o EventoBorda precisa enviar também `CustomModelData` no papel. O overlay legado reserva 1412101 para a borda vermelha, 1412102 para a verde e 1412103 para a azul. A partir de 1412104 volta a valer o papel comum. Verifique se o proxy preserva esses valores antes de distribuir o pack para a 1.21 e a 1.21.1.
+
+## Validação do Java
+
+Depois da montagem, execute `python3 -I validar.py /caminho/clientes /caminho/glslangValidator`. A pasta de clientes deve conter um subdiretório por versão, como `1.21/client.jar` e `26.3/client.jar`. O script lê os recursos de cada JAR oficial sem executá-lo, confere os modelos e compila os programas do ZIP com os arquivos de inclusão da versão correspondente.
+
+O teste em jogo ainda precisa conferir a tradução de protocolo, a seleção de modelos, a parede vista de dentro e de fora, a transparência sobre a água e o HUD do squad. Confira no log do cliente se houve falha ao carregar os packs ou compilar os shaders.
 
 ## Bedrock
 
@@ -20,3 +38,15 @@ O arquivo `PlanetaTerra-Borda.mcpack` para Geyser substitui a partícula `sonic_
 Execute `python3 -I montar.py` para gerar os dois arquivos. A ordem e a data das entradas são fixas para manter o SHA-1 quando o conteúdo é o mesmo.
 
 Baseado no EBBorda-Pack da BawMC.
+
+## Itens do Battle Royale
+
+Os modelos do SweetEventServer usam o namespace `planetaterra`. O item `paraquedas` também usa o modelo de equipamento com o mesmo nome. O ícone é um paraquedas aberto e o voo mantém a geometria das asas. A partir da 1.21.2 o pack fornece uma camada exclusiva para as asas. Na 1.21 e 1.21.1 só o ícone é personalizado, pois não há uma camada de equipamento própria para esse item.
+
+| Modelo | Material | CustomModelData legado |
+| --- | --- | --- |
+| `paraquedas` | Elytra | 1412110 |
+| `perola_superficie` | Pérola do End | 1412111 |
+| `picareta_quente` | Picareta de ferro | 1412112 |
+
+Para recriar os arquivos de textura e os modelos, use `python3 -I itens_royale.py` com Pillow instalado antes de montar o ZIP. O brilho da picareta percorre quatro quadros em ciclo. O plugin continua responsável pelo efeito de fundição.

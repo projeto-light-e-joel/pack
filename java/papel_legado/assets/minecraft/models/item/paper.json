@@ -1,0 +1,9 @@
+{
+  "parent": "planetaterra:item/papel",
+  "overrides": [
+    { "predicate": { "custom_model_data": 1412101 }, "model": "planetaterra:item/borda" },
+    { "predicate": { "custom_model_data": 1412102 }, "model": "planetaterra:item/borda_verde" },
+    { "predicate": { "custom_model_data": 1412103 }, "model": "planetaterra:item/borda_azul" },
+    { "predicate": { "custom_model_data": 1412104 }, "model": "planetaterra:item/papel" }
+  ]
+}

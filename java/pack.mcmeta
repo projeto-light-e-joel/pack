@@ -1,19 +1,59 @@
 {
   "pack": {
     "description": "Planeta Terra - borda",
-    "min_format": 75,
-    "max_format": 88
+    "min_format": 34,
+    "max_format": 97,
+    "pack_format": 34,
+    "supported_formats": [34, 97]
   },
   "overlays": {
     "entries": [
       {
+        "directory": "papel_legado",
+        "formats": [34, 42],
+        "min_format": 34,
+        "max_format": 42
+      },
+      {
+        "directory": "legado",
+        "formats": [34, 55],
+        "min_format": 34,
+        "max_format": 55
+      },
+      {
+        "directory": "v1_21_6",
+        "formats": [56, 64],
+        "min_format": 56,
+        "max_format": 64
+      },
+      {
         "directory": "v1_21",
-        "min_format": 75,
+        "formats": [69, 75],
+        "min_format": 69,
         "max_format": 75
       },
       {
-        "directory": "v26",
+        "directory": "v69",
+        "formats": [69, 74],
+        "min_format": 69,
+        "max_format": 74
+      },
+      {
+        "directory": "v26_1",
+        "formats": [76, 87],
         "min_format": 76,
+        "max_format": 87
+      },
+      {
+        "directory": "v26",
+        "formats": [88, 88],
+        "min_format": 88,
+        "max_format": 88
+      },
+      {
+        "directory": "v26_3",
+        "formats": [97, 32767],
+        "min_format": 97,
         "max_format": 32767
       }
     ]
