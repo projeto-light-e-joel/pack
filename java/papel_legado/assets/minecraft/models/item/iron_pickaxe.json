@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "minecraft:item/iron_pickaxe"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1412112
+      },
+      "model": "planetaterra:item/picareta_quente"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1412113
+      },
+      "model": "minecraft:item/iron_pickaxe"
+    }
+  ]
+}

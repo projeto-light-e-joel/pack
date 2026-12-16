@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/elytra"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "broken": 1
+      },
+      "model": "minecraft:item/broken_elytra"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1412110
+      },
+      "model": "planetaterra:item/paraquedas"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1412111
+      },
+      "model": "minecraft:item/elytra"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1412111,
+        "broken": 1
+      },
+      "model": "minecraft:item/broken_elytra"
+    }
+  ]
+}
