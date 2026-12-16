@@ -3,6 +3,7 @@
 python3 -I validar.py <pasta com VERSÃO/client.jar> <glslangValidator> [zip]
 """
 from itertools import product
+from math import cos, radians, sin
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -17,6 +18,36 @@ GLSLANG = Path(sys.argv[2]).resolve()
 ARQUIVO = Path(sys.argv[3]) if len(sys.argv) > 3 else ROOT / "4d42ac9649b40aeb.zip"
 VERSOES = ["1.21"] + [f"1.21.{i}" for i in range(1, 12)] + ["26.1", "26.1.1", "26.1.2", "26.2", "26.3"]
 SHADERS = "assets/minecraft/shaders/"
+
+
+def girar(ponto, elemento, inverso=False):
+    giro = elemento.get("rotation")
+    if not giro:
+        return ponto
+    a = radians(giro["angle"]) * (-1 if inverso else 1)
+    origem = giro["origin"]
+    i, j = (0, 1) if giro["axis"] == "z" else (1, 2)
+    x, y = ponto[i] - origem[i], ponto[j] - origem[j]
+    resultado = list(ponto)
+    resultado[i] = origem[i] + x*cos(a) - y*sin(a)
+    resultado[j] = origem[j] + x*sin(a) + y*cos(a)
+    return resultado
+
+
+def validar_cabos(elementos):
+    cabos = [e for e in elementos if e.get("rotation", {}).get("origin", [0, -1])[1] == 2]
+    assert len(cabos) == 8
+    for cabo in cabos:
+        x, _, z = cabo["rotation"]["origin"]
+        ponta = girar([x, cabo["to"][1], z], cabo)
+        for painel in elementos:
+            if painel["from"][1] < 8:
+                continue
+            local = girar(ponta, painel, inverso=True)
+            if all(a <= p <= b for a, p, b in zip(painel["from"], local, painel["to"])):
+                break
+        else:
+            raise AssertionError(f"Cabo solto em {ponta}")
 
 
 def validar_modelos(pack, cliente, dirs, formato):
@@ -47,7 +78,7 @@ def validar_modelos(pack, cliente, dirs, formato):
     assert aberto["display"]["fixed"]["translation"] == [0, 8, 0]
     png = pack.read(raiz + "textures/item/paraquedas_aberto.png")
     assert int.from_bytes(png[16:20], "big") == int.from_bytes(png[20:24], "big") == 128
-    assert sum("rotation" in e for e in aberto["elements"]) == 8
+    validar_cabos(aberto["elements"])
     for e in aberto["elements"]:
         assert all(-16 <= a < b <= 32 for a, b in zip(e["from"], e["to"]))
         if "rotation" in e:

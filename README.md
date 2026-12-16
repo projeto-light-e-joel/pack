@@ -41,7 +41,7 @@ Baseado no EBBorda-Pack da BawMC.
 
 ## Itens do Battle Royale
 
-Os modelos do SweetEventServer usam o namespace `planetaterra`. O paraquedas aberto é um modelo 3D de nove células com oito cabos. O plugin usa um `ItemDisplay` de papel em modo `FIXED`, com escala uniforme 2 e origem a 1,4 bloco acima dos pés. A cúpula mede 4,5 blocos de largura por 2,25 de profundidade. A translação vertical do modelo alinha as fitas com os ombros. O modelo antigo de élitros continua disponível para versões anteriores do plugin.
+Os modelos do SweetEventServer usam o namespace `planetaterra`. O paraquedas aberto é um modelo 3D de onze células com oito cabos. O plugin usa um `ItemDisplay` de papel em modo `FIXED`, com escala uniforme 2 e origem a 1,4 bloco acima dos pés. A cúpula mede aproximadamente 3,45 blocos de largura por 1,88 de profundidade. A translação vertical do modelo alinha as fitas com os ombros. O modelo antigo de élitros continua disponível para versões anteriores do plugin.
 
 | Modelo | Material | CustomModelData legado |
 | --- | --- | --- |
