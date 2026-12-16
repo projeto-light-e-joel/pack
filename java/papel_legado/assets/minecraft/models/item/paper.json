@@ -4,6 +4,8 @@
     { "predicate": { "custom_model_data": 1412101 }, "model": "planetaterra:item/borda" },
     { "predicate": { "custom_model_data": 1412102 }, "model": "planetaterra:item/borda_verde" },
     { "predicate": { "custom_model_data": 1412103 }, "model": "planetaterra:item/borda_azul" },
-    { "predicate": { "custom_model_data": 1412104 }, "model": "planetaterra:item/papel" }
+    { "predicate": { "custom_model_data": 1412104 }, "model": "planetaterra:item/papel" },
+    { "predicate": { "custom_model_data": 1412113 }, "model": "planetaterra:item/paraquedas_aberto" },
+    { "predicate": { "custom_model_data": 1412114 }, "model": "planetaterra:item/papel" }
   ]
 }

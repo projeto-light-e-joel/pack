@@ -30,15 +30,34 @@ def validar_modelos(pack, cliente, dirs, formato):
         normal = "papel_legado/assets/planetaterra/models/item/papel.json"
         assert json.loads(pack.read(normal)) == json.loads(cliente.read(papel))
         esperados = [base, "planetaterra:item/borda", "planetaterra:item/borda_verde",
-                     "planetaterra:item/borda_azul", base]
+                     "planetaterra:item/borda_azul", *([base] * 9),
+                     "planetaterra:item/paraquedas_aberto", base]
         for valor, esperado in enumerate(esperados, 1412100):
             destino = modelo["parent"]
             for regra in modelo["overrides"]:
                 if valor >= regra["predicate"]["custom_model_data"]:
                     destino = regra["model"]
             assert destino == esperado, (valor, destino)
+    raiz = "assets/planetaterra/"
+    ref = "planetaterra:item/paraquedas_aberto"
+    item = json.loads(pack.read(raiz + "items/paraquedas_aberto.json"))
+    assert item["model"] == {"type": "minecraft:model", "model": ref}
+    aberto = json.loads(pack.read(raiz + "models/item/paraquedas_aberto.json"))
+    assert aberto["textures"]["tecido"] == ref
+    assert aberto["display"]["fixed"]["translation"] == [0, 8, 0]
+    png = pack.read(raiz + "textures/item/paraquedas_aberto.png")
+    assert int.from_bytes(png[16:20], "big") == int.from_bytes(png[20:24], "big") == 128
+    assert sum("rotation" in e for e in aberto["elements"]) == 8
+    for e in aberto["elements"]:
+        assert all(-16 <= a < b <= 32 for a, b in zip(e["from"], e["to"]))
+        if "rotation" in e:
+            assert e["rotation"]["angle"] in (-45, -22.5, 22.5, 45)
+            assert e["rotation"]["axis"] in ("x", "z")
+        for face in e["faces"].values():
+            assert face["texture"] == "#tecido"
+            assert all(0 <= uv <= 16 for uv in face["uv"])
+
     for nome in ("borda", "borda_verde", "borda_azul"):
-        raiz = "assets/planetaterra/"
         item = json.loads(pack.read(raiz + "items/" + nome + ".json"))
         assert item["model"]["model"] == "planetaterra:item/" + nome
         modelo = json.loads(pack.read(raiz + "models/item/" + nome + ".json"))
