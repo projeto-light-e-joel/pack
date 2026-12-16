@@ -50,4 +50,4 @@ Os modelos do SweetEventServer usam o namespace `planetaterra`. O paraquedas abe
 | `perola_superficie` | Pérola do End | 1412111 |
 | `picareta_quente` | Picareta de ferro | 1412112 |
 
-Para recriar os arquivos de textura e os modelos, use `python3 -I paraquedas.py` e `python3 -I itens_royale.py` com Pillow instalado antes de montar o ZIP. O brilho da picareta percorre quatro quadros em ciclo. O plugin continua responsável pelo efeito de fundição.
+Para recriar os arquivos de textura e os modelos, use `python3 -I paraquedas.py` e `python3 -I itens_royale.py` com Pillow instalado antes de montar o ZIP. A textura Forja anima o bico e a face do martelo em quatro quadros de cinco ticks. A faísca sobe uma vez por segundo, mesmo fora da mineração. O plugin continua responsável pelo efeito de fundição.
