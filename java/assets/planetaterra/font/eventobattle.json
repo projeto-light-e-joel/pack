@@ -1,0 +1,345 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/icones.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/anel.png",
+      "height": 128,
+      "ascent": 7,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/ficha.png",
+      "height": 24,
+      "ascent": 8,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/moldura.png",
+      "height": 100,
+      "ascent": 7,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/indicadores.png",
+      "height": 12,
+      "ascent": 7,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": 7,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": 4,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": 1,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -2,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -5,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -8,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -11,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -14,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -17,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -20,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -23,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -26,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -29,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -32,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -35,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -38,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -41,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -44,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -47,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -50,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -53,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -56,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -59,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -62,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -65,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -68,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -71,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -74,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -77,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -80,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -83,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "planetaterra:font/eventobattle/terreno.png",
+      "height": 3,
+      "ascent": -86,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        "": -128,
+        "": -1,
+        "": -96
+      }
+    }
+  ]
+}
