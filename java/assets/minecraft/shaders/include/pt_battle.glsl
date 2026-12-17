@@ -41,7 +41,12 @@ vec3 ptBattle(vec3 pos, inout vec4 cor, int vertice) {
     // (a ficha tem folga de 8 px: a largura do nick e dos números é calculada no servidor e pode errar um pouco)
     float faixa = base == 1 || base == 4 ? 128.0 : ponto ? 8.0 : base == 6 ? 101.0 : 149.0;
     float inicio = base == 14 ? -8.0 : -0.5;
-    if (rel < inicio || rel > faixa + 0.5 || pos.y < 0.0 || pos.y > altura * 0.75) return pos;
+    if (rel < inicio || rel > faixa + 0.5) return pos;
+    // a linha do título tem de estar na faixa das bossbars ou do cabeçalho (até um terço da altura): títulos,
+    // subtítulos, chat e itens ficam mais abaixo. Desconta a altura máxima do glifo abaixo da linha.
+    float abaixo = base == 1 ? 100.0 : base == 4 ? 128.0 : base == 6 ? 100.0 : base == 14 ? 24.0 : 8.0;
+    if (pos.y < 0.0 || pos.y - abaixo > altura / 3.0 + 4.0) return pos;
+    if (base == 14 && ((c.r >> 4) > 3 || (c.g >> 4) > 6 || (c.g & 15) > 4)) return pos;
     // Canto do vértice, na ordem do quad do glifo (alto-esq, baixo-esq, baixo-dir, alto-dir). Nada abaixo depende de
     // onde o glifo estava na vertical, então a mesma conta serve pra bossbar e pro cabeçalho da lista.
     int v = vertice & 3;
@@ -55,7 +60,8 @@ vec3 ptBattle(vec3 pos, inout vec4 cor, int vertice) {
     if (grande) {
         // mapa grande: até 2x, cabendo na GUI, centralizado e logo abaixo da primeira linha do cabeçalho (que fica em
         // y 10 na lista de jogadores); as linhas vazias que o servidor manda empurram a lista pra baixo do mapa
-        escala = clamp(min((largura - 24.0) / PT_MAPA, (altura - 48.0) / PT_MAPA), 1.0, 2.0);
+        // 1,6x (156 px) cabe nas 18 linhas vazias do cabeçalho; a lista de jogadores vem logo abaixo
+        escala = clamp(min((largura - 24.0) / PT_MAPA, 156.0 / PT_MAPA), 1.0, 2.0);
         origem = vec2(meio - PT_MAPA * escala * 0.5, 22.0);
     }
 
