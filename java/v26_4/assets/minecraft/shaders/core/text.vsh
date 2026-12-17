@@ -26,10 +26,11 @@ layout(location = 2) out vec4 vertexColor;
 layout(location = 3) out vec2 texCoord0;
 
 #include <minecraft:pt_hud.glsl>
+#include <minecraft:pt_battle.glsl>
 
 void main() {
     vec4 tint = Color;
-    gl_Position = ProjMat * ModelViewMat * vec4(ptHud(Position, tint), 1.0);
+    gl_Position = ProjMat * ModelViewMat * vec4(ptBattle(ptHud(Position, tint), tint, gl_VertexIndex), 1.0);
 
 #ifdef AFFECTED_BY_FOG_AND_LIGHT
     sphericalVertexDistance = fog_spherical_distance(Position);
