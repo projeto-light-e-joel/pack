@@ -26,6 +26,7 @@ flat in vec2 ptFrente;
 
 out vec4 fragColor;
 
+#define PT_Z_INVERTIDO
 #moj_import <minecraft:pt_parede.glsl>
 
 void main() {

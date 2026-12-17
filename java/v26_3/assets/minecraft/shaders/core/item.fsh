@@ -44,6 +44,7 @@ layout(location = 14) noperspective in vec3 ptDirecao;
 layout(location = 15) flat in vec4 ptParametros;
 #define ptClip ptParametros.xy
 #define ptFrente ptParametros.zw
+#define PT_Z_INVERTIDO
 #include <minecraft:pt_parede.glsl>
 
 void main() {

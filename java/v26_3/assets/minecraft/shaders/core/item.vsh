@@ -42,6 +42,7 @@ layout(location = 15) flat out vec4 ptParametros;
 #define ptClip ptParametros.xy
 #define ptFrente ptParametros.zw
 #define PT_VERTEX gl_VertexIndex
+#define PT_Z_INVERTIDO
 #include <minecraft:pt_projecao.glsl>
 
 void main() {
