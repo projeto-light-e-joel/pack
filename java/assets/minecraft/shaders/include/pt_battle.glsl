@@ -2,8 +2,10 @@
 // O SweetEventServer manda cada título com avanço total zero (espaços negativos da fonte planetaterra:eventobattle),
 // então todo título começa na metade da largura da GUI. O tipo de cada glifo vai no nibble baixo do vermelho:
 //   1 relevo, 2 ponto, 3 seta, 4 anel, 6 bloco rígido (moldura, fundo, ícones e números) no minimapa;
-//   7 relevo, 8 ponto, 11 seta, 12 anel no mapa grande.
-// Nenhuma cor do Minecraft tem esses nibbles com azul 165, e os textos comuns da GUI não mudam.
+//   7 relevo, 8 ponto, 11 seta, 12 anel no mapa grande; 14 ficha do squad (alto à esquerda).
+// Relevo, anel, bloco rígido e ficha levam azul 165; ponto e seta levam x e y somados a 128 no verde e no azul (a
+// sombra, cor x 0,25, nunca chega a 128). Além da cor, o glifo tem de estar onde o servidor põe: na faixa do título a
+// partir do meio da GUI e no alto da tela. Textos comuns da GUI, do chat, do TAB e de itens não mudam.
 // Cantos do quad de um glifo, na ordem do vértice: 0 alto-esquerda, 1 baixo-esquerda, 2 baixo-direita, 3 alto-direita.
 
 const float PT_MAPA = 96.0;
@@ -26,15 +28,20 @@ vec3 ptBattle(vec3 pos, inout vec4 cor, int vertice) {
     int tipo = c.r & 15;
     bool grande = tipo == 7 || tipo == 8 || tipo == 11 || tipo == 12;
     int base = tipo == 7 ? 1 : tipo == 8 ? 2 : tipo == 11 ? 3 : tipo == 12 ? 4 : tipo;
-    if (base != 1 && base != 2 && base != 3 && base != 4 && base != 6) return pos;
-    // relevo, anel e blocos rígidos levam o azul fixo; pontos e seta levam a coordenada no verde e no azul
-    if ((base == 1 || base == 4 || base == 6) && c.b != int(PT_AZUL)) return pos;
-    if ((base == 2 || base == 3) && (c.g > 96 || c.b > 96)) return pos;
+    if (base != 1 && base != 2 && base != 3 && base != 4 && base != 6 && base != 14) return pos;
+    bool ponto = base == 2 || base == 3;
+    if (!ponto && c.b != int(PT_AZUL)) return pos;
+    if (ponto && (c.g < 128 || c.g > 224 || c.b < 128 || c.b > 224)) return pos;
 
     float largura = round(2.0 / ProjMat[0][0]);
     float altura = 2.0 / abs(ProjMat[1][1]);
     float meio = floor(largura * 0.5);
     float rel = pos.x - meio;
+    // onde o servidor põe cada glifo: largura dele a partir do meio, no alto da tela
+    // (a ficha tem folga de 8 px: a largura do nick e dos números é calculada no servidor e pode errar um pouco)
+    float faixa = base == 1 || base == 4 ? 128.0 : ponto ? 8.0 : base == 6 ? 101.0 : 149.0;
+    float inicio = base == 14 ? -8.0 : -0.5;
+    if (rel < inicio || rel > faixa + 0.5 || pos.y < 0.0 || pos.y > altura * 0.75) return pos;
     // Canto do vértice, na ordem do quad do glifo (alto-esq, baixo-esq, baixo-dir, alto-dir). Nada abaixo depende de
     // onde o glifo estava na vertical, então a mesma conta serve pra bossbar e pro cabeçalho da lista.
     int v = vertice & 3;
@@ -66,8 +73,8 @@ vec3 ptBattle(vec3 pos, inout vec4 cor, int vertice) {
         vec2 centro = origem + PT_MAPA * escala * 0.5;
         p = centro + (vec2(dx, dy) * 2.0 - 1.0) * raio * (64.0 / 63.0);
         tinta = (c.r >> 4) == 1 ? vec3(1.0, 0.35, 0.3) : vec3(1.0);
-    } else if (base == 2 || base == 3) {
-        vec2 centro = origem + vec2(float(c.g), float(c.b)) * escala;
+    } else if (ponto) {
+        vec2 centro = origem + vec2(float(c.g - 128), float(c.b - 128)) * escala;
         vec2 canto = (vec2(dx, dy) - 0.5) * 8.0;
         if (base == 3) {
             // seta: 16 direções no sentido horário, 0 = norte (pra cima no mapa)
@@ -78,6 +85,23 @@ vec3 ptBattle(vec3 pos, inout vec4 cor, int vertice) {
             tinta = qual == 0 ? vec3(0.35, 0.85, 1.0) : qual == 3 ? vec3(0.55) : vec3(1.0);
         }
         p = centro + canto;
+    } else if (base == 14) {
+        // ficha do squad: membro no nibble alto do vermelho; no verde, cor (nibble alto) e parte (nibble baixo):
+        // 0 painel 140 x 24, 1 cabeça (8 x 8 desenhada 16 x 16), 2 linha de cima, 3 linha de baixo, 4 microfone
+        int membro = c.r >> 4;
+        int parte = c.g & 15;
+        float topo = 4.0 + float(membro) * 27.0;
+        if (parte == 1) {
+            p = vec2(8.0 + dx * 16.0, topo + 4.0 + dy * 16.0);
+        } else {
+            float y0 = parte == 0 ? 0.0 : parte == 2 ? 3.0 : parte == 3 ? 14.0 : 1.0;
+            float h = parte == 0 ? 24.0 : parte == 4 ? 13.0 : 8.0;
+            p = vec2(4.0 + rel, topo + y0 + dy * h);
+        }
+        int qual = c.g >> 4;
+        tinta = qual == 1 ? vec3(0.62) : qual == 2 ? vec3(1.0, 0.33, 0.33) : qual == 3 ? vec3(1.0, 0.72, 0.15)
+            : qual == 4 ? vec3(1.0, 0.92, 0.3) : qual == 5 ? vec3(0.35, 0.95, 0.4) : qual == 6 ? vec3(0.4, 0.9, 1.0)
+            : vec3(1.0);
     } else {
         // bloco rígido do minimapa: mantém o desenho, só leva da linha do título pro lugar
         int h = c.r >> 4;
