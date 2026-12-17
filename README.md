@@ -10,7 +10,8 @@ O `pack.mcmeta` mantém `pack_format`, `supported_formats` e `formats` para os c
 
 | Clientes Java | Formatos das versões testadas em compilação | Overlays |
 | --- | --- | --- |
-| 1.21 a 1.21.3 | 34, 42 | `legado` e `papel_legado` |
+| 1.21 e 1.21.1 | 34 | `papel_legado`, `legado` e `v1_21_0` |
+| 1.21.2 e 1.21.3 | 42 | `papel_legado` e `legado` |
 | 1.21.4 e 1.21.5 | 46, 55 | `legado` |
 | 1.21.6 a 1.21.8 | 63, 64 | `v1_21_6` |
 | 1.21.9 e 1.21.10 | 69 | `v1_21` e `v69` |

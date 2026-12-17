@@ -21,6 +21,12 @@
         "max_format": 55
       },
       {
+        "directory": "v1_21_0",
+        "formats": [34, 34],
+        "min_format": 34,
+        "max_format": 34
+      },
+      {
         "directory": "v1_21_6",
         "formats": [56, 64],
         "min_format": 56,
