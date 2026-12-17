@@ -49,7 +49,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": 7,
+      "ascent": 3,
       "chars": [
         ""
       ]
@@ -58,7 +58,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": 4,
+      "ascent": 0,
       "chars": [
         ""
       ]
@@ -67,7 +67,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": 1,
+      "ascent": -3,
       "chars": [
         ""
       ]
@@ -76,7 +76,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -2,
+      "ascent": -6,
       "chars": [
         ""
       ]
@@ -85,7 +85,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -5,
+      "ascent": -9,
       "chars": [
         ""
       ]
@@ -94,7 +94,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -8,
+      "ascent": -12,
       "chars": [
         ""
       ]
@@ -103,7 +103,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -11,
+      "ascent": -15,
       "chars": [
         ""
       ]
@@ -112,7 +112,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -14,
+      "ascent": -18,
       "chars": [
         ""
       ]
@@ -121,7 +121,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -17,
+      "ascent": -21,
       "chars": [
         ""
       ]
@@ -130,7 +130,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -20,
+      "ascent": -24,
       "chars": [
         ""
       ]
@@ -139,7 +139,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -23,
+      "ascent": -27,
       "chars": [
         ""
       ]
@@ -148,7 +148,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -26,
+      "ascent": -30,
       "chars": [
         ""
       ]
@@ -157,7 +157,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -29,
+      "ascent": -33,
       "chars": [
         ""
       ]
@@ -166,7 +166,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -32,
+      "ascent": -36,
       "chars": [
         ""
       ]
@@ -175,7 +175,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -35,
+      "ascent": -39,
       "chars": [
         ""
       ]
@@ -184,7 +184,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -38,
+      "ascent": -42,
       "chars": [
         ""
       ]
@@ -193,7 +193,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -41,
+      "ascent": -45,
       "chars": [
         ""
       ]
@@ -202,7 +202,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -44,
+      "ascent": -48,
       "chars": [
         ""
       ]
@@ -211,7 +211,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -47,
+      "ascent": -51,
       "chars": [
         ""
       ]
@@ -220,7 +220,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -50,
+      "ascent": -54,
       "chars": [
         ""
       ]
@@ -229,7 +229,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -53,
+      "ascent": -57,
       "chars": [
         ""
       ]
@@ -238,7 +238,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -56,
+      "ascent": -60,
       "chars": [
         ""
       ]
@@ -247,7 +247,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -59,
+      "ascent": -63,
       "chars": [
         ""
       ]
@@ -256,7 +256,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -62,
+      "ascent": -66,
       "chars": [
         ""
       ]
@@ -265,7 +265,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -65,
+      "ascent": -69,
       "chars": [
         ""
       ]
@@ -274,7 +274,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -68,
+      "ascent": -72,
       "chars": [
         ""
       ]
@@ -283,7 +283,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -71,
+      "ascent": -75,
       "chars": [
         ""
       ]
@@ -292,7 +292,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -74,
+      "ascent": -78,
       "chars": [
         ""
       ]
@@ -301,7 +301,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -77,
+      "ascent": -81,
       "chars": [
         ""
       ]
@@ -310,7 +310,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -80,
+      "ascent": -84,
       "chars": [
         ""
       ]
@@ -319,7 +319,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -83,
+      "ascent": -87,
       "chars": [
         ""
       ]
@@ -328,7 +328,7 @@
       "type": "bitmap",
       "file": "planetaterra:font/eventobattle/terreno.png",
       "height": 3,
-      "ascent": -86,
+      "ascent": -90,
       "chars": [
         ""
       ]
