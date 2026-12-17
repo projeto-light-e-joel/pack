@@ -2,9 +2,9 @@
   "pack": {
     "description": "Planeta Terra - borda",
     "min_format": 34,
-    "max_format": 97,
+    "max_format": 104,
     "pack_format": 34,
-    "supported_formats": [34, 97]
+    "supported_formats": [34, 104]
   },
   "overlays": {
     "entries": [
@@ -60,6 +60,12 @@
         "directory": "v26_3",
         "formats": [97, 32767],
         "min_format": 97,
+        "max_format": 32767
+      },
+      {
+        "directory": "v26_4",
+        "formats": [104, 32767],
+        "min_format": 104,
         "max_format": 32767
       }
     ]

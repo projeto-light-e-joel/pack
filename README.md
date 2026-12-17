@@ -6,7 +6,7 @@ Resource packs da parede da borda de evento (plugin EventoBorda).
 
 O arquivo `4d42ac9649b40aeb.zip` usa faixas diagonais translúcidas. A parede fica azul parada, vermelha diminuindo ou movendo e verde aumentando. O shader reconhece os marcadores `planetaterra:borda` (#EB0BDA), `planetaterra:borda_verde` (#0BEBDA) e `planetaterra:borda_azul` (#0B0BDA) e desenha a parede circular.
 
-O `pack.mcmeta` mantém `pack_format`, `supported_formats` e `formats` para os clientes antigos e `min_format` e `max_format` para os novos. Conforme as [regras de formato da 1.21.9](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-9), todos os overlays precisam dos dois modos de declarar o intervalo enquanto houver suporte a formatos anteriores ao 65. O limite superior inteiro 97 inclui a revisão 97.1.
+O `pack.mcmeta` mantém `pack_format`, `supported_formats` e `formats` para os clientes antigos e `min_format` e `max_format` para os novos. Conforme as [regras de formato da 1.21.9](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-9), todos os overlays precisam dos dois modos de declarar o intervalo enquanto houver suporte a formatos anteriores ao 65. O limite superior 104 cobre a 26.4 e a 26.4.1.
 
 | Clientes Java | Formatos das versões testadas em compilação | Overlays |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ O `pack.mcmeta` mantém `pack_format`, `supported_formats` e `formats` para os c
 | 26.1 a 26.1.2 | 84 | `v26_1` |
 | 26.2 | 88 | `v26` |
 | 26.3 | 97.1 | `v26_3` |
+| 26.4 e 26.4.1 | 104 | `v26_3` e `v26_4` para o texto |
 
 Os arquivos compartilhados em `java/assets/minecraft/shaders/include/` calculam a projeção, as faixas e a posição do HUD. Até a 1.21.10, a altura das faixas é relativa à câmera. Em clientes sem o uniforme `GameTime`, as faixas ficam paradas. Na 26.1 o HUD usa `rendertype_text.vsh`. Na 26.2 e na 26.3 usa `text.vsh`. A 26.3 tem uma interface própria de shaders e usa a profundidade da parede nas etapas de transparência.
 
