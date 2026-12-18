@@ -1,0 +1,10 @@
+{
+  "royale.abrigo07": {
+    "sounds": [
+      {
+        "name": "planetaterra:royale/abrigo07",
+        "attenuation_distance": 64
+      }
+    ]
+  }
+}

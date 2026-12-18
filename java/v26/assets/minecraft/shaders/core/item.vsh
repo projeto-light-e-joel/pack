@@ -39,6 +39,7 @@ flat out vec2 ptClip;
 flat out vec2 ptFrente;
 
 #define PT_VERTEX gl_VertexID
+#define PT_Z_INVERTIDO
 #moj_import <minecraft:pt_projecao.glsl>
 
 void main() {
