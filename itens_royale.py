@@ -60,28 +60,39 @@ def pearl():
 
 
 def pick(level):
-    # Apenas o fio de metal muda de temperatura. Cabo de madeira e ferro fixos.
-    edge, glow = [("b75232", "f49241"), ("df6429", "ffa841"),
-                  ("f3872e", "ffca53"), ("ffa438", "ffe889")][level]
-    return pixels([
-        "............bb..",
-        ".....kkkkk.bab..",
-        "...kkgggeekbcb..",
-        "....kkksiiekb...",
-        ".......kkkiik...",
-        ".........bkiek..",
-        "........babkiek.",
-        ".......bcb.kkegk",
-        "......bab...ksgk",
-        ".....bcb.....kgk",
-        "....bab......kgk",
-        "...bcb.......kk.",
-        "..bab........k..",
-        ".bcb............",
-        "bab.............",
-        "bb..............",
-    ], dict(b="392417", a="bc8646", c="805027", k="382c2d",
-            i="f4f1df", s="a19a94", e=edge, g=glow))
+    # Forja. O aço, a braçadeira de latão e o cabo de nogueira ficam frios.
+    # O calor avança pelo bico e pela face do martelo e recua no último quadro.
+    edge, glow, tip = [
+        ("93301e", "e95120", "ff9528"),
+        ("da471a", "ff9024", "ffd352"),
+        ("ff7f16", "ffca35", "fff5af"),
+        ("bc391b", "ff7020", "ffb433"),
+    ][level]
+    im = pixels([
+        ".....kkkkk...bb.",
+        "...kkwwwwik.bacb",
+        "..kgghhhiiskbcb.",
+        ".ktggeessiwikb..",
+        ".kgekkkksqlhsk..",
+        ".kkk....kkksikk.",
+        ".......blqbkwwik",
+        "......baqb.kisik",
+        ".....bacb..keggk",
+        "....bdcb...ktttk",
+        "...bamb....kkkkk",
+        "..bdcb..........",
+        ".blqb...........",
+        "bacb............",
+        "bcb.............",
+        ".b..............",
+    ], dict(k="282331", w="fffdf0", h="dde7ef", i="a3b2c5", s="62637d",
+            l="ffe48a", q="ca8628", b="321e20", a="cb8346", c="754024",
+            d="965135", m="4c2d24", e=edge, g=glow, t=tip))
+    # Uma única faísca sobe da face sem voltar para baixo ao fechar o ciclo.
+    if level:
+        color = ("fff09d", "ffbb36", "ff7b21")[level - 1]
+        im.putpixel((15, 5 - level), (*bytes.fromhex(color), 255))
+    return im
 
 
 def chute():
@@ -115,7 +126,7 @@ frames=Image.new('RGBA',(16,64))
 for i in range(4):
     frames.paste(pick(i),(0,16*i))
 frames.save(ITEM/'picareta_quente.png')
-write(ITEM/'picareta_quente.png.mcmeta',{'animation':{'frametime':4,'frames':[0,1,2,3,2,1]}})
+write(ITEM/'picareta_quente.png.mcmeta',{'animation':{'frametime':5,'frames':[0,1,2,3]}})
 
 for key,base,cmd in [('paraquedas','elytra',1412110),('perola_superficie','ender_pearl',1412111),
                      ('picareta_quente','iron_pickaxe',1412112)]:

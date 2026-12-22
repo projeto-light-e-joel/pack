@@ -28,6 +28,13 @@ bool ptProjetar() {
         // Desprojeta só os quatro cantos. A diferença homogênea entre os
         // planos fornece um raio válido mesmo com o plano distante no infinito.
         mat4 inv = inverse(ProjMat * ModelViewMat);
+#ifdef PT_Z_INVERTIDO
+        // 26.2 em diante: Z invertido, o plano próximo fica em 1. O distante fica em 0 com
+        // GL_ARB_clip_control (ProjMat[2][2] = perto / (longe - perto), entre 0 e 0,5) e em
+        // -1 sem a extensão (ProjMat[2][2] perto de 1).
+        vec4 perto = inv * vec4(canto, 1.0, 1.0);
+        vec4 longe = inv * vec4(canto, ProjMat[2][2] < 0.5 ? 0.0 : -1.0, 1.0);
+#else
         // A projeção do RenderPearl também pode usar profundidade de 0 a 1.
 #ifdef RENDERPEARL_DEPTH_IS_ZERO_TO_ONE
         vec4 perto = inv * vec4(canto, 0.0, 1.0);
@@ -35,6 +42,7 @@ bool ptProjetar() {
         vec4 perto = inv * vec4(canto, -1.0, 1.0);
 #endif
         vec4 longe = inv * vec4(canto, 1.0, 1.0);
+#endif
         ptInicio = perto.xyz / perto.w;
         ptDirecao = longe.xyz - longe.w * ptInicio;
         // Para hit = início + t * direção, w de recorte = ptClip.x + t * ptClip.y.

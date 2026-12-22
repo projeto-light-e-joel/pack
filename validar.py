@@ -3,6 +3,7 @@
 python3 -I validar.py <pasta com VERSÃO/client.jar> <glslangValidator> [zip]
 """
 from itertools import product
+from math import cos, radians, sin
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -19,6 +20,36 @@ VERSOES = ["1.21"] + [f"1.21.{i}" for i in range(1, 12)] + ["26.1", "26.1.1", "2
 SHADERS = "assets/minecraft/shaders/"
 
 
+def girar(ponto, elemento, inverso=False):
+    giro = elemento.get("rotation")
+    if not giro:
+        return ponto
+    a = radians(giro["angle"]) * (-1 if inverso else 1)
+    origem = giro["origin"]
+    i, j = (0, 1) if giro["axis"] == "z" else (1, 2)
+    x, y = ponto[i] - origem[i], ponto[j] - origem[j]
+    resultado = list(ponto)
+    resultado[i] = origem[i] + x*cos(a) - y*sin(a)
+    resultado[j] = origem[j] + x*sin(a) + y*cos(a)
+    return resultado
+
+
+def validar_cabos(elementos):
+    cabos = [e for e in elementos if e.get("rotation", {}).get("origin", [0, -1])[1] == 2]
+    assert len(cabos) == 8
+    for cabo in cabos:
+        x, _, z = cabo["rotation"]["origin"]
+        ponta = girar([x, cabo["to"][1], z], cabo)
+        for painel in elementos:
+            if painel["from"][1] < 8:
+                continue
+            local = girar(ponta, painel, inverso=True)
+            if all(a <= p <= b for a, p, b in zip(painel["from"], local, painel["to"])):
+                break
+        else:
+            raise AssertionError(f"Cabo solto em {ponta}")
+
+
 def validar_modelos(pack, cliente, dirs, formato):
     papel = "assets/minecraft/models/item/paper.json"
     modelos = [d + papel for d in dirs if d + papel in pack.namelist()]
@@ -30,15 +61,34 @@ def validar_modelos(pack, cliente, dirs, formato):
         normal = "papel_legado/assets/planetaterra/models/item/papel.json"
         assert json.loads(pack.read(normal)) == json.loads(cliente.read(papel))
         esperados = [base, "planetaterra:item/borda", "planetaterra:item/borda_verde",
-                     "planetaterra:item/borda_azul", base]
+                     "planetaterra:item/borda_azul", *([base] * 9),
+                     "planetaterra:item/paraquedas_aberto", base]
         for valor, esperado in enumerate(esperados, 1412100):
             destino = modelo["parent"]
             for regra in modelo["overrides"]:
                 if valor >= regra["predicate"]["custom_model_data"]:
                     destino = regra["model"]
             assert destino == esperado, (valor, destino)
+    raiz = "assets/planetaterra/"
+    ref = "planetaterra:item/paraquedas_aberto"
+    item = json.loads(pack.read(raiz + "items/paraquedas_aberto.json"))
+    assert item["model"] == {"type": "minecraft:model", "model": ref}
+    aberto = json.loads(pack.read(raiz + "models/item/paraquedas_aberto.json"))
+    assert aberto["textures"]["tecido"] == ref
+    assert aberto["display"]["fixed"]["translation"] == [0, 8, 0]
+    png = pack.read(raiz + "textures/item/paraquedas_aberto.png")
+    assert int.from_bytes(png[16:20], "big") == int.from_bytes(png[20:24], "big") == 128
+    validar_cabos(aberto["elements"])
+    for e in aberto["elements"]:
+        assert all(-16 <= a < b <= 32 for a, b in zip(e["from"], e["to"]))
+        if "rotation" in e:
+            assert e["rotation"]["angle"] in (-45, -22.5, 22.5, 45)
+            assert e["rotation"]["axis"] in ("x", "z")
+        for face in e["faces"].values():
+            assert face["texture"] == "#tecido"
+            assert all(0 <= uv <= 16 for uv in face["uv"])
+
     for nome in ("borda", "borda_verde", "borda_azul"):
-        raiz = "assets/planetaterra/"
         item = json.loads(pack.read(raiz + "items/" + nome + ".json"))
         assert item["model"]["model"] == "planetaterra:item/" + nome
         modelo = json.loads(pack.read(raiz + "models/item/" + nome + ".json"))

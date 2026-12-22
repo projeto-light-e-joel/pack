@@ -79,7 +79,14 @@ vec4 ptParede(out float profundidade) {
     float alfa = 0.62 * mix(faixa, 1.0, longe) * fade * ptAlfa;
     if (alfa < 0.005) discard;
 
+#ifdef PT_Z_INVERTIDO
+    // Z invertido: a profundidade é 1 no plano próximo e 0 no distante, nas duas convenções
+    // de recorte. O numerador é (1 - t * longe.w) / perto.w, que segue exato com o distante
+    // no infinito (longe.w = 0).
+    profundidade = clamp((ptClip.x - t * (1.0 - ptClip.y)) / (ptClip.x + t * ptClip.y), 0.0, 1.0);
+#else
     profundidade = clamp(t / (ptClip.x + t * ptClip.y), 0.0, 1.0);
+#endif
     // 1 vermelha (diminuindo ou movendo), 2 verde (aumentando), 3 azul como a borda vanilla (parada)
     vec3 cor = ptBorda == 2 ? vec3(0.33, 1.0, 0.53) : ptBorda == 3 ? vec3(0.13, 0.63, 1.0) : vec3(1.0, 0.27, 0.29);
     return vec4(cor, alfa);
