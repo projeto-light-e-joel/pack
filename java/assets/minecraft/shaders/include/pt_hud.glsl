@@ -21,7 +21,7 @@ vec3 ptHud(vec3 pos, inout vec4 cor) {
     if (!(branco || cinza || quantidade || extra || verde || laranja || vermelho)) return pos;
 
     // Evita que 960 vire 959,99994 antes do cálculo do centro da GUI.
-    float largura = round(2.0 / ProjMat[0][0]);
+    float largura = ceil(2.0 / ProjMat[0][0] - 0.01);
     float altura = 2.0 / abs(ProjMat[1][1]);
     if (pos.y < 1.5 || pos.y > altura / 3.0 + 24.0) return pos;
     float inicio = floor(largura * 0.5) - float(n) * 70.0;
